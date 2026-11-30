@@ -23,7 +23,8 @@ jobs:
 
           # Extract the Linux i386 archive download URL.
           ETL_URL=$(echo "$DOWNLOAD_HTML" \
-            | grep -oP 'data-href="\K[^"]+(?=">i386 archive)')
+            | grep -oP 'data-href="\K[^"]+(?="[^>]*title="etlegacy-v[0-9.]+-i386\.tar\.gz")' \
+            | head -n1)
 
           if [[ -z "$ETL_URL" ]]; then
             echo "::error::Could not find Linux i386 archive link on the ETL download page"
